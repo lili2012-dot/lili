@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Lili</title>
+<style>
+*{box-sizing:border-box;font-family:Arial}
+body{margin:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;align-items:center;background:linear-gradient(135deg,#ffd5e8,#d9d0ff);transition:1s}
+h1{color:#e65b9d;font-size:45px;margin:20px}
+.animal{width:260px;height:260px;position:relative;margin-top:50px;animation:pop .6s}
+@keyframes pop{0%{transform:scale(.2);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.head{width:210px;height:190px;background:#ffb5ce;border-radius:50%;position:absolute;left:25px;top:50px;box-shadow:0 10px 30px #0003}
+.ear{width:70px;height:80px;background:#ffb5ce;position:absolute;top:25px;border-radius:20px;z-index:-1}
+.left{left:40px}.right{right:40px}
+.eye{width:38px;height:45px;background:white;border-radius:50%;position:absolute;top:70px;overflow:hidden}
+.eye:nth-child(1){left:45px}.eye:nth-child(2){right:45px}
+.pupil{width:16px;height:22px;background:#222;border-radius:50%;position:absolute;left:11px;top:12px;transition:.1s}
+.nose{width:20px;height:15px;background:#8d4770;border-radius:50%;position:absolute;top:120px;left:95px}
+.mouth{width:35px;height:20px;border-bottom:4px solid #8d4770;border-radius:50%;position:absolute;top:140px;left:88px}
+.word{position:absolute;top:0;left:50%;transform:translateX(-50%);background:white;padding:10px 25px;border-radius:20px;font-size:28px;font-weight:bold;color:#e65b9d}
+.heart{position:absolute;right:5px;top:20px;font-size:45px;cursor:pointer;animation:heart 1s infinite}
+@keyframes heart{50%{transform:scale(1.2)}}
+.buttons{position:absolute;bottom:30px;display:flex;gap:15px}
+button{width:70px;height:70px;border:0;border-radius:25px;font-size:35px;cursor:pointer;background:white;box-shadow:0 8px 20px #0002}
+.box{display:none;position:fixed;inset:0;background:#0008;align-items:center;justify-content:center}
+.card{background:white;padding:30px;border-radius:30px;text-align:center}
+.card h2{color:#e65b9d}
+.card button{font-size:15px;height:40px;width:100px}
+</style>
+</head>
+<body>
+<h1>♡ Lili ♡</h1>
+<div class="animal" id="animal">
+<div class="word" id="word">Iloveyoulili</div>
+<div class="heart" onclick="openBox()">❤️</div>
+<div class="ear left"></div><div class="ear right"></div>
+<div class="head">
+<div class="eye"><div class="pupil"></div></div>
+<div class="eye"><div class="pupil"></div></div>
+<div class="nose"></div><div class="mouth"></div>
+</div>
+</div>
+<div class="buttons">
+<button onclick="changeAnimal('cat')">🐱</button>
+<button onclick="changeAnimal('dog')">🐶</button>
+<button onclick="changeAnimal('wolf')">🐺</button>
+<button onclick="changeAnimal('mouse')">🐭</button>
+</div>
+<div class="box" id="box">
+<div class="card">
+<h2>💗 For Lili</h2>
+<p>I love you Lili,<br>but I don't know you love me or no?</p>
+<label><input type="radio" name="a" onclick="answer(1)">Yes 💕</label><br>
+<label><input type="radio" name="a" onclick="answer(0)">No 💔</label><br><br>
+<button onclick="closeBox()">Close</button>
+</div>
+</div>
+<script>
+    let animal=document.getElementById("animal"),word=document.getElementById("word");
+    let data={cat:{text:"I",color:"#ffd5e8",face:"#ffb5ce"},dog:{text:"LOVE",color:"#ffe0b5",face:"#c98b55"},wolf:{text:"YOU",color:"#d5e0ee",face:"#aeb9c8"},mouse:{text:"LILI",color:"#f0d5e5",face:"#caa6b8"}};
+    function changeAnimal(type){
+    let x=data[type];
+    word.innerHTML=x.text;
+    document.body.style.background=linear-gradient(135deg,${x.color},#fff);
+    document.querySelector(".head").style.background=x.face;
+    document.querySelectorAll(".ear").forEach(e=>e.style.background=x.face);
+    animal.style.animation="none";
+    setTimeout(()=>animal.style.animation="pop .6s",10);
+    create("✨");
+    }
+    document.addEventListener("pointermove",e=>{
+    document.querySelectorAll(".pupil").forEach(p=>{
+    let r=p.parentElement.getBoundingClientRect(),x=e.clientX-(r.left+20),y=e.clientY-(r.top+20);
+    p.style.transform=translate(${x/25}px,${y/25}px);
+    });
+    });
+    function openBox(){document.getElementById("box").style.display="flex"}
+    function closeBox(){document.getElementById("box").style.display="none"}
+    function answer(x){
+    if(x){
+    animal.style.animation="pop .5s infinite";
+    create("💖");create("✨");
+    setTimeout(()=>animal.style.animation="pop .6s",2000);
+    }else{
+    word.innerHTML="😭";
+    document.body.style.background="linear-gradient(135deg,#bcd4ff,#eee)";
+    create("💧");
+    }
+    }
+    function create(icon){
+    for(let i=0;i<10;i++){
+    let p=document.createElement("span");
+    p.innerHTML=icon;p.style.position="fixed";p.style.left="50%";p.style.top="50%";p.style.fontSize="25px";p.style.transition="1s";
+    document.body.appendChild(p);
+    setTimeout(()=>{p.style.transform=translate(${Math.random()*300-150}px,${Math.random()*300-150}px);p.style.opacity=0},50);
+    setTimeout(()=>p.remove(),1200);
+    }
+    }
+    </script>
+    </body>
+    </html>
